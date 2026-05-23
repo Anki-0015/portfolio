@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { HiArrowDownRight, HiArrowTopRightOnSquare } from 'react-icons/hi2'
 import { profile } from '../../data/portfolio'
 import { Avatar3D } from '../ui/Avatar3D'
+import { generateResumePdf } from '../../utils/generateResumePdf'
 
 const impactStats = [
   { value: '40%', label: 'Faster Dev Setup' },
@@ -97,9 +98,13 @@ export const Hero = () => {
           <a href="#contact" className="btn btn-ghost">
             Start a Project
           </a>
-          <a href={profile.resumePath} className="btn btn-secondary" download>
+          <button
+            onClick={generateResumePdf}
+            className="btn btn-secondary"
+            id="download-resume-btn"
+          >
             Download Resume <HiArrowTopRightOnSquare />
-          </a>
+          </button>
         </motion.div>
       </motion.div>
     </section>

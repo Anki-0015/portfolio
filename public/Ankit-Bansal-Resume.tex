@@ -1,95 +1,154 @@
-% Resume source file for download from the portfolio.
-% Compile this in Overleaf or with pdfLaTeX.
-
 \documentclass[a4paper,10pt]{article}
-\usepackage[left=0.5in, right=0.5in, top=0.42in, bottom=0.42in]{geometry}
+
+\usepackage[left=0.78in,right=0.78in,top=0.7in,bottom=0.55in]{geometry}
+\usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage[hidelinks]{hyperref}
-\usepackage{xcolor}
-\usepackage[T1]{fontenc}
-\usepackage{microtype}
+\usepackage{parskip}
 
-\definecolor{linkblue}{HTML}{1A56DB}
-\definecolor{dark}{HTML}{111111}
-\definecolor{mid}{HTML}{444444}
-
-\hypersetup{colorlinks=true, urlcolor=linkblue, linkcolor=linkblue}
-
-\titleformat{\section}
-  {\small\bfseries\color{dark}\uppercase}
-  {}{0em}{}
-  [\vspace{0.5pt}\color{dark}\titlerule\vspace{1pt}]
-\titlespacing{\section}{0pt}{12pt}{5pt}
-
-\setlist[itemize]{leftmargin=1.35em,itemsep=3.5pt,topsep=3pt,parsep=0pt,label=\textbullet}
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
+
+% Bullet spacing
+\setlist[itemize]{
+    leftmargin=*,
+    itemsep=3pt,
+    topsep=4pt
+}
+
+% Section Styling
+\titleformat{\section}
+{\large\bfseries}
+{}{0em}{}[\titlerule]
+
+\titlespacing{\section}{0pt}{10pt}{6pt}
 
 \begin{document}
-\pagestyle{empty}
+
+%==================== HEADER ====================
 
 \begin{center}
-  {\LARGE\bfseries\color{dark} ANKIT BANSAL}\\[3pt]
-  {\small\textit{\color{mid} Computer Science Engineering \ $|$ \ Full-Stack \& iOS Developer}}\\[4pt]
-  {\small
-    +91-8968877852 \ $|$ \
-    \href{mailto:bansalankit1575@gmail.com}{bansalankit1575@gmail.com} \ $|$ \
-    \href{https://www.linkedin.com/in/ankit-bansal-50828a199/}{linkedin.com/in/ankit-bansal} \ $|$ \
-    \href{https://github.com/Anki-0015}{github.com/Anki-0015}
-  }
+    {\Huge \textbf{ANKIT BANSAL}} \\[5pt]
+
+    Computer Science Engineering Student \\[5pt]
+
+    +91-8968877852 \;|\;
+    \href{mailto:bansalankit1575@gmail.com}{bansalankit1575@gmail.com}
+    \;|\;
+    \href{https://linkedin.com/in/ankit-bansal}{LinkedIn}
+    \;|\;
+    \href{https://github.com/Anki-0015}{GitHub}
+    \;|\;
+    \href{https://ankitbansal.tech}{Portfolio}
 \end{center}
 
-\section*{Education}
-\textbf{Chitkara University, Punjab}\hfill{\small\textit{\color{mid}Aug 2023 -- Jul 2027}}\\
-{\small\color{mid}Bachelor of Engineering in Computer Science}\hfill{\small\color{mid}CGPA: 7.8}
+\vspace{-8pt}
 
-\section*{Experience}
-\textbf{iOS Application Development Intern} \textnormal{---} Infosys\hfill{\small\textit{\color{mid}Dec 2025 -- Jan 2026}}
+%==================== EDUCATION ====================
+
+\section{Education}
+
+\textbf{Chitkara University, Punjab}
+\hfill Aug 2023 -- Jul 2027
+
+Bachelor of Engineering in Computer Science
+\hfill CGPA: 7.95
+
+%==================== EXPERIENCE ====================
+
+\section{Experience}
+
+\textbf{iOS Application Development Intern -- Infosys}
+\hfill Dec 2025 -- Jan 2026
+
 \begin{itemize}
-  \item Built SwiftUI MVVM apps for multi-role workflows with reusable component libraries.
-  \item Integrated Stripe payments with tokenization and robust error handling.
-  \item Led Agile ceremonies as Scrum Master for a 10-member team.
-  \item Refactored architecture to decouple business logic from UI.
+    \item Built multi-role iOS applications using SwiftUI and MVVM architecture supporting 3+ workflows.
+
+    \item Collaborated with a 10-member Agile team as Scrum Master, improving sprint delivery timelines by 20\%.
+
+    \item Integrated Stripe payment gateway with transaction validation, testing, and error handling.
 \end{itemize}
 
-\section*{Technical Skills}
-\textbf{Languages:} Java, JavaScript\\
-\textbf{Frontend / Mobile:} React.js, SwiftUI\\
-\textbf{Backend:} Node.js, Express.js, Spring Boot, REST APIs, JWT, BCrypt\\
-\textbf{Databases:} MySQL, MongoDB\\
-\textbf{Tools:} Git, GitHub, Postman, Linux CLI\\
-\textbf{Core CS:} Data Structures \& Algorithms, OOP, DBMS, Operating Systems
+%==================== PROJECTS ====================
 
-\section*{Projects}
-\textbf{Banking Management System}\\
-\href{https://github.com/Anki-0015/bankingManagementSysteme}{github.com/Anki-0015/bankingManagementSysteme}
+\section{Projects}
+
+\textbf{Banking Management System}
+\hfill
+\href{https://github.com/Anki-0015/bankingManagementSysteme}{GitHub}
+
+\textit{Java \textperiodcentered\ Spring Boot \textperiodcentered\ JWT \textperiodcentered\ MySQL}
+
 \begin{itemize}
-  \item Full-stack banking system with JWT authentication and role-based access.
+    \item Engineered a banking system with JWT authentication, RBAC, and secure REST APIs.
+
+    \item Implemented fund transfer and transaction history using ACID-compliant MySQL transactions.
+
+    \item Built admin workflows with OTP-based password reset and validation handling.
 \end{itemize}
 
-\textbf{Job Portal}\\
-\href{https://github.com/Anki-0015/JobPortal}{github.com/Anki-0015/JobPortal}
+\vspace{4pt}
+
+\textbf{Civic Issue Reporting Platform}
+\hfill
+\href{https://github.com/Anki-0015/issue-tracking}{GitHub}
+
+\textit{Next.js \textperiodcentered\ Node.js \textperiodcentered\ PostgreSQL \textperiodcentered\ Prisma}
+
 \begin{itemize}
-  \item REST backend with role-based routes and performance optimization.
+    \item Built a civic issue reporting platform with separate workflows for citizens and admins.
+
+    \item Developed REST APIs for authentication, issue tracking, notifications, and analytics dashboards.
+
+    \item Implemented JWT authentication, request validation, geotagged issue reporting, and status tracking.
 \end{itemize}
 
-\textbf{Concert Management System}\\
-\href{https://github.com/Anki-0015/Concert-Management}{github.com/Anki-0015/Concert-Management}
+\vspace{4pt}
+
+\textbf{Concert Management System}
+\hfill
+\href{https://github.com/Anki-0015/concert-system}{GitHub}
+
+\textit{Java \textperiodcentered\ OOP \textperiodcentered\ Data Structures}
+
 \begin{itemize}
-  \item Java CLI app using BST, Stack, Queue, and HashMap.
+    \item Developed a Java event management system using BST, Queue, Stack, and HashMap.
+
+    \item Implemented ticket booking, venue allocation, and scheduling workflows.
+
+    \item Applied OOP principles for modular architecture and workflow handling.
 \end{itemize}
 
-\textbf{BrewDev}\\
-\href{https://github.com/Anki-0015/brewdev}{github.com/Anki-0015/brewdev}
-\begin{itemize}
-  \item Bash tool automating developer environment setup.
-\end{itemize}
+%==================== TECHNICAL SKILLS ====================
 
-\section*{Certifications and Achievements}
+\section{Technical Skills}
+
+\textbf{Languages:}
+Java, JavaScript, TypeScript, SQL
+
+\textbf{Technologies:}
+Node.js, Express.js, Next.js, Spring Boot, REST APIs
+
+\textbf{Databases:}
+PostgreSQL, MySQL
+
+\textbf{Tools:}
+Git, GitHub, Postman, Excel, Jira
+
+\textbf{Core Subjects:}
+DSA, DBMS, OOP, Operating Systems
+
+\textbf{Other Skills:}
+Data Validation, Workflow Optimization, Agile Collaboration
+
+%==================== ACHIEVEMENTS ====================
+
+\section{Achievements \& Certifications}
+
 \begin{itemize}
-  \item Solved 250+ DSA problems on LeetCode, GeeksforGeeks, and HackerRank.
-  \item Nutanix Hybrid Cloud Fundamentals (NHCF) certified.
+    \item Solved 200+ DSA problems on LeetCode, GeeksforGeeks, and HackerRank.
+
+    \item Nutanix Hybrid Cloud Fundamentals (NHCF) certified by Nutanix University.
 \end{itemize}
 
 \end{document}

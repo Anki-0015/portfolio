@@ -23,7 +23,7 @@ export const profile = {
   email: 'bansalankit1575@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ankit-bansal-50828a199/',
   github: 'https://github.com/Anki-0015',
-  resumePath: '/Ankit-Bansal-Resume.tex',
+  resumePath: '/Ankit-Bansal-Resume.pdf',
 }
 
 export const education = {
@@ -88,10 +88,22 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    title: 'Civic Issue Reporting Platform',
+    github: 'https://github.com/Anki-0015/issue-tracking',
+    category: 'backend',
+    featured: true,
+    stack: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma'],
+    summary: [
+      'Built a civic issue reporting platform with separate workflows for citizens and admins.',
+      'Developed REST APIs for authentication, issue tracking, notifications, and analytics dashboards.',
+      'Implemented JWT authentication, request validation, geotagged issue reporting, and status tracking.',
+    ],
+  },
+  {
     title: 'Job Portal',
     github: 'https://github.com/Anki-0015/JobPortal',
     category: 'backend',
-    featured: true,
+    featured: false,
     stack: ['Node.js', 'Express', 'MongoDB', 'BCrypt'],
     summary: [
       'Built a role-based REST API backend for employer and candidate workflows.',
