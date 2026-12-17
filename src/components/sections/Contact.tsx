@@ -75,16 +75,22 @@ export const Contact = () => {
   }
 
   return (
-    <section id="contact" className="section-pad card-section">
-      <SectionTitle eyebrow="Contact" title="Start a Conversation" />
+    <section id="contact" className="section">
+      <SectionTitle jp="連絡" title="Contact" />
 
-      <motion.article
-        className="card contact-card"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.55, ease: [0.215, 0.61, 0.355, 1] }}
-      >
+      <div className="panel contact">
+        <div className="contact-intro">
+          <p>
+            Hiring, collaborating or just want to talk about agents? Send a message and
+            I'll reply by email.
+          </p>
+          <ul className="contact-links">
+            <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+
         <form onSubmit={onSubmit} className="contact-form">
           <div>
             <label htmlFor="name">Name</label>
@@ -98,18 +104,12 @@ export const Contact = () => {
 
           <div>
             <label htmlFor="message">Message</label>
-            <textarea id="message" name="message" rows={5} required minLength={10} placeholder="Tell me about your project…" />
+            <textarea id="message" name="message" rows={5} required minLength={10} placeholder="What would you like to talk about?" />
           </div>
 
-          <motion.button
-            type="submit"
-            className="btn btn-primary"
-            disabled={isSending}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {isSending ? 'Sending…' : 'Send Message'}
-          </motion.button>
+          <button type="submit" className="btn btn-primary" disabled={isSending}>
+            {isSending ? 'Sending…' : 'Send message'}
+          </button>
 
           {status === 'success' && (
             <motion.p
@@ -117,8 +117,7 @@ export const Contact = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              ✓ Message sent successfully!
-              {!isConfigured && ' If this is your first FormSubmit message, confirm the activation email to receive future submissions.'}
+              Message sent.
             </motion.p>
           )}
           {status === 'error' && (
@@ -127,12 +126,12 @@ export const Contact = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              Unable to send right now. Email me directly at{' '}
+              The message didn't send. Email me directly at{' '}
               <a href={`mailto:${profile.email}`}>{profile.email}</a>.
             </motion.p>
           )}
         </form>
-      </motion.article>
+      </div>
     </section>
   )
 }

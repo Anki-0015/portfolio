@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useMotionValue, useSpring } from 'framer-motion'
 
 const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, [role="button"], .btn, .card, .theme-toggle, .minimal-link'
+  'a, button, input, textarea, select, [role="button"]'
 
 const clamp = (value: number, min: number, max: number) => {
   return Math.min(max, Math.max(min, value))

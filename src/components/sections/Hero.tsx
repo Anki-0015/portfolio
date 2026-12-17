@@ -1,111 +1,73 @@
 import { motion } from 'framer-motion'
-import { HiArrowDownRight, HiArrowTopRightOnSquare } from 'react-icons/hi2'
-import { profile } from '../../data/portfolio'
+import { HiArrowDown, HiArrowDownTray } from 'react-icons/hi2'
+import { experience, profile } from '../../data/portfolio'
 import { Avatar3D } from '../ui/Avatar3D'
-import { generateResumePdf } from '../../utils/generateResumePdf'
 
-const impactStats = [
-  { value: '40%', label: 'Faster Dev Setup' },
-  { value: '30%', label: 'API Response Gain' },
-  { value: '250+', label: 'DSA Problems Solved' },
-]
+const ease: [number, number, number, number] = [0.215, 0.61, 0.355, 1]
+const current = experience.find((item) => item.current)
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease },
+})
 
 export const Hero = () => {
   return (
-    <section id="top" className="hero-section">
-      {/* ── Background noise texture ── */}
-      <div className="hero-noise" aria-hidden="true" />
+    <section id="top" className="hero">
+      <div className="panel hero-copy">
+        <p className="hero-jp" aria-hidden="true">アンキット・バンサル</p>
 
-      {/* ── Full-screen avatar stage ── */}
-      <div className="hero-stage">
-        {/* Big ghosted name behind the avatar */}
-        <div className="hero-bg-name" aria-hidden="true">
+        <motion.h1 {...rise(0.1)}>
           <span>Ankit</span>
           <span>Bansal</span>
-        </div>
+        </motion.h1>
 
-        {/* 3D Avatar centred */}
-        <motion.div
-          className="hero-avatar-stage"
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.215, 0.61, 0.355, 1] }}
-        >
-          <Avatar3D />
-        </motion.div>
-
-        {/* Eyebrow label */}
-        <motion.p
-          className="hero-eyebrow"
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          Full-stack engineer in progress
+        <motion.p className="hero-title" {...rise(0.25)}>
+          {profile.title}
+        </motion.p>
+        <motion.p className="hero-sub" {...rise(0.35)}>
+          {profile.subtitle}
         </motion.p>
 
-        {/* Scroll hint */}
-        <motion.div
-          className="hero-scroll-hint"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1 }}
-        >
-          <span className="scroll-arrow" />
+        {current && (
+          <motion.p className="hero-now" {...rise(0.45)}>
+            <span className="now-dot" aria-hidden="true" />
+            Now {current.role} at {current.company}
+          </motion.p>
+        )}
+
+        <motion.div className="hero-actions" {...rise(0.55)}>
+          <a href="#projects" className="btn btn-primary">
+            See projects <HiArrowDown aria-hidden="true" />
+          </a>
+          <a
+            href={profile.resumePath}
+            download="Ankit-Bansal-Resume.pdf"
+            className="btn btn-accent"
+          >
+            Download resume <HiArrowDownTray aria-hidden="true" />
+          </a>
+          <a href="#contact" className="btn btn-ghost">
+            Get in touch
+          </a>
         </motion.div>
       </div>
 
-      {/* ── Info band at the bottom ── */}
       <motion.div
-        className="hero-info"
-        initial={{ opacity: 0, y: 32 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.55, ease: [0.215, 0.61, 0.355, 1] }}
+        className="panel hero-art"
+        initial={{ clipPath: 'polygon(100% 0, 100% 0, 100% 100%, 100% 100%)' }}
+        animate={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0 100%)' }}
+        transition={{ duration: 0.9, ease }}
       >
-        {/* Name + title */}
-        <div className="hero-info-identity">
-          <h1>{profile.name}</h1>
-          <p className="hero-title">{profile.title}</p>
-          <p className="hero-subtitle">{profile.subtitle}</p>
-        </div>
-
-        {/* Stats row */}
-        <div className="hero-stats-row">
-          {impactStats.map((stat, i) => (
-            <motion.article
-              key={stat.label}
-              className="stat-card"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.7 + i * 0.1 }}
-            >
-              <p>{stat.value}</p>
-              <span>{stat.label}</span>
-            </motion.article>
-          ))}
-        </div>
-
-        {/* CTA buttons */}
         <motion.div
-          className="hero-actions"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 1.05 }}
-        >
-          <a href="#projects" className="btn btn-primary">
-            View Work <HiArrowDownRight />
-          </a>
-          <a href="#contact" className="btn btn-ghost">
-            Start a Project
-          </a>
-          <button
-            onClick={generateResumePdf}
-            className="btn btn-secondary"
-            id="download-resume-btn"
-          >
-            Download Resume <HiArrowTopRightOnSquare />
-          </button>
-        </motion.div>
+          className="speedlines"
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 1.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, delay: 0.3, ease }}
+        />
+        <Avatar3D />
       </motion.div>
     </section>
   )

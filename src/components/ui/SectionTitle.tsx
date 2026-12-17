@@ -1,13 +1,13 @@
 type SectionTitleProps = {
-  eyebrow: string
+  jp: string
   title: string
 }
 
-export const SectionTitle = ({ eyebrow, title }: SectionTitleProps) => {
+export const SectionTitle = ({ jp, title }: SectionTitleProps) => {
   return (
     <header className="section-title">
-      <p>{eyebrow}</p>
       <h2>{title}</h2>
+      <span className="section-jp" aria-hidden="true">{jp}</span>
     </header>
   )
 }

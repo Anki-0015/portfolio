@@ -1,13 +1,13 @@
 import { motion, useMotionValue, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import luffyImage from '../../assets/luffy-image.png'
+import avatar from '../../assets/luffy.jpg'
 
 export const Avatar3D = () => {
   const ref = useRef<HTMLDivElement>(null)
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
-  const rotX = useTransform(my, [-0.5, 0.5], [10, -10])
-  const rotY = useTransform(mx, [-0.5, 0.5], [-10, 10])
+  const rotX = useTransform(my, [-0.5, 0.5], [8, -8])
+  const rotY = useTransform(mx, [-0.5, 0.5], [-8, 8])
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = ref.current?.getBoundingClientRect()
@@ -23,19 +23,13 @@ export const Avatar3D = () => {
       onMouseMove={handleMove}
       onMouseLeave={() => { mx.set(0); my.set(0) }}
     >
-      <motion.div
-        className="av-card"
+      <motion.img
+        src={avatar}
+        alt="Anime-style avatar in a straw hat"
+        className="av-image"
         style={{ rotateX: rotX, rotateY: rotY }}
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <img
-          src={luffyImage}
-          alt="Luffy face avatar"
-          className="av-face-image"
-          draggable={false}
-        />
-      </motion.div>
+        draggable={false}
+      />
     </div>
   )
 }

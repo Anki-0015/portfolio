@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 
-const sectionIds = ['projects', 'focus', 'contact'] as const
+export const sectionIds = ['experience', 'projects', 'skills', 'about', 'contact'] as const
 
-type SectionId = (typeof sectionIds)[number]
+export type SectionId = (typeof sectionIds)[number]
 
 export const useActiveSection = () => {
-  const [activeSection, setActiveSection] = useState<SectionId>('projects')
+  const [activeSection, setActiveSection] = useState<SectionId | null>(null)
 
   useEffect(() => {
     const observers: IntersectionObserver[] = []

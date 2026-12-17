@@ -1,57 +1,48 @@
-import { motion } from 'framer-motion'
 import { HiOutlineMoon, HiOutlineSun } from 'react-icons/hi2'
+import type { SectionId } from '../../hooks/useActiveSection'
 
 type HeaderProps = {
   theme: 'dark' | 'light'
   onToggleTheme: () => void
-  activeSection: 'projects' | 'focus' | 'contact'
+  activeSection: SectionId | null
 }
 
-const navItems = [
-  { id: 'projects', label: 'Work' },
-  { id: 'focus',    label: 'Focus' },
-  { id: 'contact',  label: 'Contact' },
+const navItems: { id: SectionId; label: string }[] = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export const Header = ({ theme, onToggleTheme, activeSection }: HeaderProps) => {
   return (
-    <motion.header
-      className="site-header"
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
-    >
-      <a href="#top" className="brand" aria-label="Back to top">
-        AB.
+    <header className="site-header">
+      <a href="#top" className="brand" aria-label="Ankit Bansal, back to top">
+        <span className="seal" aria-hidden="true">AB</span>
+        <span className="brand-name">Ankit Bansal</span>
       </a>
-
-      <p className="availability" aria-label="Current availability">
-        Open to internships
-      </p>
 
       <nav aria-label="Main navigation">
         {navItems.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
-            className={activeSection === item.id ? 'active' : ''}
+            aria-current={activeSection === item.id ? 'true' : undefined}
           >
             {item.label}
           </a>
         ))}
       </nav>
 
-      <motion.button
+      <button
         type="button"
         className="theme-toggle"
         onClick={onToggleTheme}
-        aria-label="Toggle dark mode"
-        whileHover={{ rotate: 15, scale: 1.12 }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       >
         {theme === 'dark' ? <HiOutlineSun /> : <HiOutlineMoon />}
-      </motion.button>
-    </motion.header>
+      </button>
+    </header>
   )
 }
