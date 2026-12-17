@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { experience, profile, projects, skillGroups } from '../../data/portfolio'
+import { AgentMascot } from './AgentMascot'
 
 type Step =
   | { kind: 'tool'; call: string; result: string }
@@ -107,6 +108,11 @@ export const AgentPanel = () => {
     setShown(1)
   }
 
+  const askNext = () => {
+    const index = prompts.findIndex((p) => p.id === prompt.id)
+    ask(prompts[(index + 1) % prompts.length].id)
+  }
+
   return (
     <div className="agent">
       <div className="agent-head">
@@ -115,6 +121,11 @@ export const AgentPanel = () => {
           <span className={done ? 'agent-dot' : 'agent-dot is-busy'} aria-hidden="true" />
           {done ? 'Ready' : 'Working'}
         </p>
+      </div>
+
+      <div className="agent-stage">
+        <div className="speedlines" aria-hidden="true" />
+        <AgentMascot busy={!done && shown >= 1} onPoke={askNext} />
       </div>
 
       <div className="agent-log" aria-live="polite">
