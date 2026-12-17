@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { HiArrowDown, HiArrowDownTray } from 'react-icons/hi2'
 import { experience, profile } from '../../data/portfolio'
-import { Avatar3D } from '../ui/Avatar3D'
+import { AgentPanel } from '../ui/AgentPanel'
 
 const ease: [number, number, number, number] = [0.215, 0.61, 0.355, 1]
 const current = experience.find((item) => item.current)
@@ -56,18 +56,12 @@ export const Hero = () => {
 
       <motion.div
         className="panel hero-art"
-        initial={{ clipPath: 'polygon(100% 0, 100% 0, 100% 100%, 100% 100%)' }}
-        animate={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0 100%)' }}
-        transition={{ duration: 0.9, ease }}
+        initial={{ opacity: 0, x: 40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 0.2, ease }}
       >
-        <motion.div
-          className="speedlines"
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.3, ease }}
-        />
-        <Avatar3D />
+        <div className="speedlines" aria-hidden="true" />
+        <AgentPanel />
       </motion.div>
     </section>
   )

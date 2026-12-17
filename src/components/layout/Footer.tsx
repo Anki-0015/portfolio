@@ -8,6 +8,7 @@ export const Footer = () => {
         <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
         <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         <a href={profile.resumePath} download="Ankit-Bansal-Resume.pdf">Resume</a>
+        <a href="#top">Back to top</a>
       </p>
     </footer>
   )

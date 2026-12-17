@@ -254,7 +254,7 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
   border-bottom-color: var(--straw);
 }
 
-.theme-toggle {
+.icon-btn {
   display: grid;
   place-items: center;
   width: 38px;
@@ -263,7 +263,19 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
   border-radius: 50%;
   background: var(--panel);
   color: var(--ink);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+}
+
+.menu-toggle { display: none; }
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--straw);
+  transform-origin: 0 50%;
 }
 
 /* ── Hero: a two-panel manga spread ──────────────────────────────────── */
@@ -283,11 +295,12 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
   justify-content: center;
   padding: clamp(28px, 5vw, 64px);
   padding-right: clamp(56px, 7vw, 96px);
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* screentone corner */
-.hero-copy::before {
+.hero-copy::before,
+.project.is-featured::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -369,12 +382,14 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
 
 .hero-art {
   position: relative;
-  overflow: hidden;
-  background: #000;
+  display: flex;
+  overflow: clip;
+  background: #0c0f1c;
   border-color: #161a2e;
-  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
-  box-shadow: none;
+  color: #e9ecf7;
 }
+
+html[data-theme='dark'] .hero-art { border-color: var(--border); }
 
 .speedlines {
   position: absolute;
@@ -382,28 +397,195 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
     transparent 0deg 5deg,
-    rgba(255, 255, 255, 0.1) 5deg 6deg
+    rgba(255, 255, 255, 0.07) 5deg 6deg
   );
-  mask-image: radial-gradient(circle, transparent 22%, #000 60%);
+  mask-image: radial-gradient(circle, transparent 18%, #000 70%);
+  pointer-events: none;
 }
 
-.av-scene {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: end center;
-  perspective: 900px;
-}
-
-.av-image {
+/* ── Agent panel: a mini agent run told as manga bubbles ─────────────── */
+.agent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  user-select: none;
-  -webkit-user-drag: none;
-  /* fade the photo's black edge into the speed lines */
-  mask-image: radial-gradient(ellipse 60% 62% at 50% 62%, #000 70%, transparent 100%);
+  padding: clamp(18px, 2.5vw, 26px);
+}
+
+.agent-head,
+.agent-prompts {
+  border-color: rgba(233, 236, 247, 0.18);
+  border-style: dashed;
+  border-width: 0;
+}
+
+.agent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom-width: 1px;
+}
+
+.agent-title { font: 400 1.15rem/1.2 var(--display); color: #fff; }
+
+.agent-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #9aa1c0;
+}
+
+.agent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--straw);
+}
+
+.agent-dot.is-busy {
+  background: var(--vest);
+  animation: ping 1.2s ease-out infinite;
+}
+
+.agent-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 290px;
+}
+
+.agent-run {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bubble {
+  position: relative;
+  max-width: 88%;
+  padding: 11px 16px;
+  border-radius: 20px;
+  background: #fff;
+  color: #161a2e;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  width: 16px;
+  height: 12px;
+  background: inherit;
+}
+
+.bubble-user {
+  align-self: flex-end;
+  background: var(--straw);
+}
+
+.bubble-user::after {
+  right: 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.bubble-agent { align-self: flex-start; }
+
+.bubble-agent::after {
+  left: 22px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.bubble a {
+  font-weight: 700;
+  text-decoration-color: var(--vest);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.bubble-typing {
+  display: flex;
+  gap: 5px;
+  padding: 15px 18px;
+}
+
+.bubble-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #161a2e;
+  animation: typing 1s ease-in-out infinite;
+}
+
+.bubble-typing span:nth-child(2) { animation-delay: 0.15s; }
+.bubble-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.narration {
+  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-left: 3px solid var(--straw);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.88rem;
+  color: #aab0cc;
+}
+
+.narration code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  color: #f0c55a;
+}
+
+.narration-result::before { content: '→ '; }
+
+.stamp {
+  align-self: flex-end;
+  padding: 6px 8px 5px;
+  border: 3px solid #ff5a6e;
+  border-radius: 6px;
+  color: #ff5a6e;
+  font: 400 1.35rem/1 var(--display);
+  letter-spacing: 0.12em;
+}
+
+.agent-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top-width: 1px;
+}
+
+.agent-chip {
+  padding: 7px 12px;
+  border: 1.5px solid rgba(233, 236, 247, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #e9ecf7;
+  font: 500 0.85rem/1.2 var(--body);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.agent-chip:hover { border-color: var(--straw); }
+
+.agent-chip[aria-pressed='true'] {
+  background: var(--straw);
+  border-color: var(--straw);
+  color: #161a2e;
 }
 
 /* ── Experience timeline ─────────────────────────────────────────────── */
@@ -490,7 +672,13 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
   padding: clamp(20px, 2.5vw, 26px);
 }
 
-.project.is-featured { grid-column: span 3; }
+.project.is-featured {
+  grid-column: span 3;
+  position: relative;
+  overflow: clip;
+}
+
+.project > * { position: relative; }
 
 .project-head {
   display: flex;
@@ -639,19 +827,40 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
 
 /* ── Responsive ──────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .brand-name { display: none; }
-  .site-header { gap: 12px; }
-  .site-header nav { overflow-x: auto; scrollbar-width: none; }
+  .site-header { gap: 10px; }
+  .theme-toggle { margin-left: auto; }
+  .menu-toggle { display: grid; }
+
+  .site-header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px clamp(16px, 4vw, 40px) 16px;
+    background: var(--paper);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .site-header.is-open nav { display: flex; }
+
+  .site-header nav a {
+    padding: 12px 0;
+    font-size: 1.1rem;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .site-header nav a[aria-current='true'] { border-bottom: 1px dashed var(--border); color: var(--straw-text); }
 
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero-art { height: 340px; clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%); }
 
   .project, .project.is-featured { grid-column: span 3; }
   .about-grid, .contact { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
-  .site-header nav a { padding: 6px 7px; font-size: 0.92rem; }
 
   .project, .project.is-featured { grid-column: 1 / -1; }
 
@@ -666,6 +875,6 @@ html[data-theme='dark'] .btn-accent:hover { box-shadow: 4px 4px 0 var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .now-dot { animation: none; }
-  .btn { transition: none; }
+  .now-dot, .agent-dot.is-busy, .bubble-typing span { animation: none; }
+  .btn, .agent-chip { transition: none; }
 }

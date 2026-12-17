@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const sectionIds = ['experience', 'projects', 'skills', 'about', 'contact'] as const
+export const sectionIds = ['top', 'experience', 'projects', 'skills', 'about', 'contact'] as const
 
 export type SectionId = (typeof sectionIds)[number]
 
